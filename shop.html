@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Shop Portal · Virtual Lens Try-On</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <h1 class="brand">Shop Portal</h1>
+        <nav class="nav">
+          <a href="index.html">Home</a>
+          <a href="admin.html">Admin</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container grid-2">
+      <section class="card" id="shop-auth">
+        <h2>Register / Login</h2>
+        <div class="tabs small">
+          <button class="tab active" data-tab="loginTab">Login</button>
+          <button class="tab" data-tab="registerTab">Register</button>
+        </div>
+        <div id="loginTab" class="tab-panel active">
+          <form id="shopLoginForm">
+            <label>Email
+              <input type="email" id="shopLoginEmail" required placeholder="owner@shop.com"/>
+            </label>
+            <label>Password
+              <input type="password" id="shopLoginPassword" required placeholder="••••••••"/>
+            </label>
+            <button class="btn primary" type="submit">Login</button>
+          </form>
+        </div>
+        <div id="registerTab" class="tab-panel">
+          <form id="shopRegisterForm">
+            <label>Shop Name
+              <input type="text" id="shopName" required placeholder="Acme Optics"/>
+            </label>
+            <label>Email
+              <input type="email" id="shopEmail" required placeholder="owner@shop.com"/>
+            </label>
+            <label>Password
+              <input type="password" id="shopPassword" required placeholder="••••••••"/>
+            </label>
+            <button class="btn primary" type="submit">Create Account</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="card hidden" id="shop-panel">
+        <div class="panel-header">
+          <h2>Shop Dashboard</h2>
+          <div>
+            <button class="btn" id="logoutShopBtn">Logout</button>
+          </div>
+        </div>
+
+        <div class="grid-2-2">
+          <div class="card soft">
+            <h3>Subscription</h3>
+            <div id="subscriptionInfo"></div>
+            <div class="row">
+              <button class="btn" data-plan="basic">Basic (1 mo)</button>
+              <button class="btn" data-plan="pro">Pro (6 mo)</button>
+              <button class="btn" data-plan="pro_plus">Pro Plus (12 mo)</button>
+            </div>
+          </div>
+
+          <div class="card soft">
+            <h3>Your QR Code</h3>
+            <p>Customers scan to open the try-on window.</p>
+            <div id="shopQr"></div>
+            <div class="row">
+              <button class="btn" id="refreshQrBtn">Refresh</button>
+              <button class="btn" id="openTryBtn">Open Try-On</button>
+            </div>
+          </div>
+
+          <div class="card soft">
+            <h3>Available Lenses</h3>
+            <div id="availableLenses" class="list"></div>
+          </div>
+
+          <div class="card soft">
+            <h3>Metrics</h3>
+            <div id="metricsBox"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <small>© <span id="year"></span> Virtual Lens Try-On Platform</small>
+      </div>
+    </footer>
+
+    <script type="module" src="assets/js/shop.js"></script>
+  </body>
+  </html>
+
