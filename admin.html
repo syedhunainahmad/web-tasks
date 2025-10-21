@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin · Virtual Lens Try-On</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <h1 class="brand">Admin</h1>
+        <nav class="nav">
+          <a href="index.html">Home</a>
+          <a href="shop.html">Shop Portal</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container grid-2">
+      <section class="card" id="admin-auth">
+        <h2>Admin Login</h2>
+        <form id="adminLoginForm">
+          <label>Email
+            <input type="email" id="adminEmail" required placeholder="admin@example.com"/>
+          </label>
+          <label>Password
+            <input type="password" id="adminPassword" required placeholder="••••••••"/>
+          </label>
+          <button class="btn primary" type="submit">Login</button>
+        </form>
+      </section>
+
+      <section class="card hidden" id="admin-panel">
+        <div class="panel-header">
+          <h2>Admin Dashboard</h2>
+          <div>
+            <button class="btn" id="seedBtn">Seed Sample Data</button>
+            <button class="btn" id="logoutAdminBtn">Logout</button>
+          </div>
+        </div>
+
+        <div class="tabs">
+          <button class="tab active" data-tab="catalogTab">Lens Catalog</button>
+          <button class="tab" data-tab="shopsTab">Shops</button>
+        </div>
+
+        <div id="catalogTab" class="tab-panel active">
+          <form id="addLensForm" class="row">
+            <input type="text" id="lensName" placeholder="Lens name" required>
+            <input type="color" id="lensColor" value="#0077ff" title="Lens tint (visual only)">
+            <input type="url" id="lensTextureUrl" placeholder="Optional texture URL (PNG w/ alpha)">
+            <button class="btn primary" type="submit">Add Lens</button>
+          </form>
+          <div id="lensList" class="list"></div>
+        </div>
+
+        <div id="shopsTab" class="tab-panel">
+          <div class="row">
+            <input type="text" id="shopSearch" placeholder="Search shops">
+            <button class="btn" id="newShopBtn">Add Shop</button>
+          </div>
+          <div id="shopList" class="list"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <small>© <span id="year"></span> Virtual Lens Try-On Platform</small>
+      </div>
+    </footer>
+
+    <script type="module" src="assets/js/admin.js"></script>
+  </body>
+  </html>
+
